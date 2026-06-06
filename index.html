@@ -1,0 +1,348 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500&family=Geist+Mono:wght@300;400&display=swap');
+  .ma-wrap *, .ma-wrap *::before, .ma-wrap *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  .ma-wrap {
+    --bg:      #F5F2ED;
+    --bg2:     #EDEAE3;
+    --bg3:     #E3DFD7;
+    --ink:     #1A1916;
+    --ink2:    #5C5A55;
+    --ink3:    #9B9890;
+    --rule:    rgba(26,25,22,0.1);
+    --rule2:   rgba(26,25,22,0.18);
+    --spot:    #1A1916;
+    --font-d:  'Instrument Serif', Georgia, serif;
+    --font-b:  'Geist', system-ui, sans-serif;
+    --font-m:  'Geist Mono', monospace;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-b);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .ma-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 3rem;
+    border-bottom: 1px solid var(--rule);
+    background: var(--bg);
+  }
+  .ma-logo { font-family: var(--font-d); font-size: 1.2rem; color: var(--ink); letter-spacing: -0.01em; }
+  .ma-nav-links { display: flex; gap: 2rem; list-style: none; }
+  .ma-nav-links a { font-size: 13px; font-family: var(--font-m); color: var(--ink2); text-decoration: none; letter-spacing: 0.02em; transition: color 0.15s; }
+  .ma-nav-links a:hover { color: var(--ink); }
+  .ma-nav-cta { font-size: 12px; font-family: var(--font-m); background: var(--ink); color: var(--bg); padding: 0.5rem 1.3rem; border-radius: 2px; text-decoration: none; letter-spacing: 0.04em; transition: opacity 0.15s; }
+  .ma-nav-cta:hover { opacity: 0.8; }
+
+  .ma-hero {
+    padding: 7rem 3rem 6rem;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 4rem;
+    align-items: end;
+    border-bottom: 1px solid var(--rule);
+  }
+  .ma-hero-tag {
+    font-family: var(--font-m); font-size: 11px; letter-spacing: 0.1em;
+    color: var(--ink3); text-transform: uppercase; margin-bottom: 1.75rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .ma-dot { width: 6px; height: 6px; background: #4CAF82; border-radius: 50%; animation: mapulse 2.5s infinite; }
+  @keyframes mapulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .ma-h1 {
+    font-family: var(--font-d); font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 400; line-height: 1.0; letter-spacing: -0.02em;
+    color: var(--ink); margin-bottom: 1.75rem;
+  }
+  .ma-h1 em { font-style: italic; color: var(--ink2); }
+  .ma-hero-sub { font-size: 1rem; color: var(--ink2); font-weight: 300; line-height: 1.75; max-width: 420px; margin-bottom: 2.5rem; }
+  .ma-hero-actions { display: flex; gap: 0.75rem; }
+  .ma-btn-p { background: var(--ink); color: var(--bg); padding: 0.65rem 1.5rem; font-family: var(--font-m); font-size: 12px; letter-spacing: 0.05em; text-decoration: none; border-radius: 2px; transition: opacity 0.15s; }
+  .ma-btn-p:hover { opacity: 0.8; }
+  .ma-btn-g { color: var(--ink2); padding: 0.65rem 1.5rem; font-family: var(--font-m); font-size: 12px; letter-spacing: 0.05em; text-decoration: none; border: 1px solid var(--rule2); border-radius: 2px; transition: all 0.15s; }
+  .ma-btn-g:hover { color: var(--ink); border-color: var(--ink); }
+
+  .ma-hero-right { display: flex; flex-direction: column; gap: 0; }
+  .ma-stat-solo {
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  .ma-stat-solo:last-child { border-bottom: 1px solid var(--rule); }
+  .ma-stat-n { font-family: var(--font-d); font-size: 3rem; color: var(--ink); line-height: 1; letter-spacing: -0.03em; }
+  .ma-stat-l { font-family: var(--font-m); font-size: 11px; color: var(--ink3); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 4px; }
+
+  .ma-section { padding: 5rem 3rem; border-bottom: 1px solid var(--rule); }
+  .ma-eyebrow { font-family: var(--font-m); font-size: 11px; letter-spacing: 0.12em; color: var(--ink3); text-transform: uppercase; margin-bottom: 0.6rem; }
+  .ma-sh {
+    font-family: var(--font-d); font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 400; letter-spacing: -0.02em; color: var(--ink);
+    line-height: 1.1; margin-bottom: 3rem;
+  }
+  .ma-sh em { font-style: italic; color: var(--ink2); }
+
+  .ma-about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 4rem; align-items: start; }
+  .ma-about-p { color: var(--ink2); font-size: 15px; font-weight: 300; line-height: 1.8; margin-bottom: 1.25rem; }
+  .ma-about-p strong { color: var(--ink); font-weight: 500; }
+
+  .ma-skill-group { margin-bottom: 1.75rem; }
+  .ma-skill-label { font-family: var(--font-m); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink3); margin-bottom: 0.6rem; }
+  .ma-skill-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ma-skill-tag { font-size: 12px; font-family: var(--font-m); background: var(--bg2); border: 1px solid var(--rule); color: var(--ink2); padding: 4px 10px; border-radius: 2px; }
+
+  .ma-timeline { position: relative; padding-left: 1.5rem; border-left: 1px solid var(--rule2); }
+  .ma-titem { position: relative; padding-bottom: 3rem; opacity: 0; transform: translateY(16px); transition: all 0.45s ease; }
+  .ma-titem.vis { opacity: 1; transform: none; }
+  .ma-titem::before { content: ''; position: absolute; left: -1.5rem; top: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--rule2); margin-left: -3.5px; }
+  .ma-titem:first-child::before { background: var(--ink); border-color: var(--ink); }
+  .ma-tmeta { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .ma-tdate { font-family: var(--font-m); font-size: 11px; color: var(--ink3); letter-spacing: 0.05em; }
+  .ma-tbadge { font-family: var(--font-m); font-size: 10px; background: var(--bg3); color: var(--ink2); border: 1px solid var(--rule); padding: 2px 8px; border-radius: 2px; letter-spacing: 0.05em; }
+  .ma-trole { font-family: var(--font-d); font-size: 1.4rem; color: var(--ink); letter-spacing: -0.01em; margin-bottom: 2px; }
+  .ma-tco { font-family: var(--font-m); font-size: 12px; color: var(--ink3); margin-bottom: 1rem; letter-spacing: 0.03em; }
+  .ma-tpoints { list-style: none; }
+  .ma-tpoints li { font-size: 13px; color: var(--ink2); font-weight: 300; line-height: 1.65; padding: 3px 0; display: flex; gap: 10px; }
+  .ma-tpoints li::before { content: '—'; color: var(--ink3); flex-shrink: 0; font-family: var(--font-m); font-size: 12px; }
+  .ma-timpact { display: flex; gap: 1.5rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+  .ma-timpact-item { text-align: left; }
+  .ma-timpact-n { font-family: var(--font-d); font-size: 1.6rem; color: var(--ink); letter-spacing: -0.02em; line-height: 1; }
+  .ma-timpact-l { font-family: var(--font-m); font-size: 10px; color: var(--ink3); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 2px; }
+
+  .ma-proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+  .ma-proj-card { background: var(--bg); padding: 2rem; transition: background 0.15s; }
+  .ma-proj-card:hover { background: var(--bg2); }
+  .ma-proj-n { font-family: var(--font-m); font-size: 10px; color: var(--ink3); letter-spacing: 0.1em; margin-bottom: 1rem; }
+  .ma-proj-title { font-family: var(--font-d); font-size: 1.15rem; color: var(--ink); margin-bottom: 0.6rem; letter-spacing: -0.01em; }
+  .ma-proj-desc { font-size: 13px; color: var(--ink2); font-weight: 300; line-height: 1.65; margin-bottom: 1.25rem; }
+  .ma-proj-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .ma-proj-tag { font-size: 10px; font-family: var(--font-m); background: var(--bg2); border: 1px solid var(--rule); color: var(--ink3); padding: 3px 8px; border-radius: 2px; }
+
+  .ma-contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .ma-contact-h { font-family: var(--font-d); font-size: clamp(1.8rem, 3vw, 2.5rem); color: var(--ink); letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 1rem; }
+  .ma-contact-h em { font-style: italic; color: var(--ink2); }
+  .ma-contact-p { font-size: 14px; color: var(--ink2); font-weight: 300; line-height: 1.75; }
+  .ma-contact-links { display: flex; flex-direction: column; gap: 8px; }
+  .ma-contact-link { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem; background: var(--bg2); border: 1px solid var(--rule); border-radius: 3px; text-decoration: none; color: var(--ink); font-family: var(--font-m); font-size: 12px; letter-spacing: 0.03em; transition: all 0.15s; }
+  .ma-contact-link:hover { background: var(--bg3); border-color: var(--rule2); }
+  .ma-contact-icon { width: 30px; height: 30px; background: var(--bg3); border-radius: 2px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--ink2); flex-shrink: 0; }
+
+  .ma-footer { padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--rule); }
+  .ma-footer p { font-family: var(--font-m); font-size: 11px; color: var(--ink3); letter-spacing: 0.05em; }
+  .ma-avail { display: flex; align-items: center; gap: 8px; font-family: var(--font-m); font-size: 11px; color: var(--ink2); letter-spacing: 0.06em; }
+</style>
+
+<div class="ma-wrap">
+
+<nav class="ma-nav">
+  <div class="ma-logo">Mohammed Adi</div>
+  <ul class="ma-nav-links">
+    <li><a href="#ma-about">About</a></li>
+    <li><a href="#ma-exp">Experience</a></li>
+    <li><a href="#ma-proj">Projects</a></li>
+    <li><a href="#ma-contact">Contact</a></li>
+  </ul>
+  <a href="#ma-contact" class="ma-nav-cta">Let's Connect</a>
+</nav>
+
+<div class="ma-hero">
+  <div>
+    <div class="ma-hero-tag"><div class="ma-dot"></div>Open to opportunities · Dubai, UAE</div>
+    <h1 class="ma-h1">Data & AI<br><em>Leader.</em></h1>
+    <p class="ma-hero-sub">I build functions, not just models — strategy, teams, ML systems, and the execution to tie it all together.</p>
+    <div class="ma-hero-actions">
+      <a href="#ma-contact" class="ma-btn-p">Let's Connect</a>
+      <a href="#ma-exp" class="ma-btn-g">View Work</a>
+    </div>
+  </div>
+  <div class="ma-hero-right">
+    <div class="ma-stat-solo">
+      <div class="ma-stat-n">8+</div>
+      <div class="ma-stat-l">Years building AI & data systems</div>
+    </div>
+    <div class="ma-stat-solo">
+      <div class="ma-stat-n">Profitable</div>
+      <div class="ma-stat-l">Contributed to Kavak's profitability</div>
+    </div>
+  </div>
+</div>
+
+<div class="ma-section" id="ma-about">
+  <div class="ma-eyebrow">About</div>
+  <div class="ma-sh">The strategist<br><em>who also codes.</em></div>
+  <div class="ma-about-grid">
+    <div>
+      <p class="ma-about-p">I sit at the intersection of technical depth and business strategy. At <strong>Kavak</strong>, I owned the entire pricing function end-to-end — not just the algorithms, but the team, the operations, the stakeholder relationships, and the commercial outcomes that followed.</p>
+      <p class="ma-about-p">On any given day I might be designing an ML model, aligning with global leadership on strategy, or unblocking a cross-functional process. That range — <strong>technical rigor, strategic clarity, and execution speed</strong> — is what I bring to every opportunity.</p>
+      <p class="ma-about-p">I'm based in Dubai and open to senior roles in data, AI, and ML — and to collaborations, advisory work, and projects worth building.</p>
+    </div>
+    <div>
+      <div class="ma-skill-group">
+        <div class="ma-skill-label">AI & Machine Learning</div>
+        <div class="ma-skill-list">
+          <span class="ma-skill-tag">ML Development</span>
+          <span class="ma-skill-tag">Predictive Analytics</span>
+          <span class="ma-skill-tag">Production AI</span>
+          <span class="ma-skill-tag">Model Benchmarking</span>
+        </div>
+      </div>
+      <div class="ma-skill-group">
+        <div class="ma-skill-label">Engineering</div>
+        <div class="ma-skill-list">
+          <span class="ma-skill-tag">Python</span>
+          <span class="ma-skill-tag">SQL</span>
+          <span class="ma-skill-tag">AWS</span>
+          <span class="ma-skill-tag">BigQuery</span>
+          <span class="ma-skill-tag">Redshift</span>
+        </div>
+      </div>
+      <div class="ma-skill-group">
+        <div class="ma-skill-label">Leadership</div>
+        <div class="ma-skill-list">
+          <span class="ma-skill-tag">AI Strategy</span>
+          <span class="ma-skill-tag">Team Building</span>
+          <span class="ma-skill-tag">Stakeholder Management</span>
+          <span class="ma-skill-tag">Process Design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ma-section" id="ma-exp">
+  <div class="ma-eyebrow">Experience</div>
+  <div class="ma-sh">Where I've<br><em>built things.</em></div>
+  <div class="ma-timeline">
+
+    <div class="ma-titem">
+      <div class="ma-tmeta">
+        <span class="ma-tdate">Apr 2025 — Present</span>
+        <span class="ma-tbadge">Current</span>
+      </div>
+      <div class="ma-trole">Pricing Manager</div>
+      <div class="ma-tco">Kavak · Dubai, UAE</div>
+      <ul class="ma-tpoints">
+        <li>Owned the full pricing function: strategy, operations, AI systems, and global stakeholder alignment</li>
+        <li>Led digital transformation through AI-driven pricing algorithms and analytics frameworks</li>
+        <li>Mentored a team of analysts and engineers on data science best practices</li>
+      </ul>
+    </div>
+
+    <div class="ma-titem">
+      <div class="ma-tmeta">
+        <span class="ma-tdate">Jan 2024 — Apr 2025</span>
+      </div>
+      <div class="ma-trole">Pricing Team Lead</div>
+      <div class="ma-tco">Kavak · Dubai, UAE</div>
+      <ul class="ma-tpoints">
+        <li>Led a cross-functional team of analysts, data scientists, and market experts</li>
+        <li>Designed and deployed ML models for real-time market prediction and pricing adjustments</li>
+        <li>Built BI dashboards for KPI and predictive performance tracking via Tableau</li>
+      </ul>
+      <div class="ma-timpact">
+        <div class="ma-timpact-item">
+          <div class="ma-timpact-n">2×</div>
+          <div class="ma-timpact-l">Inventory rotation</div>
+        </div>
+        <div class="ma-timpact-item">
+          <div class="ma-timpact-n">8</div>
+          <div class="ma-timpact-l">Team size</div>
+        </div>
+        <div class="ma-timpact-item">
+          <div class="ma-timpact-n">2</div>
+          <div class="ma-timpact-l">Markets covered</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ma-titem">
+      <div class="ma-tmeta">
+        <span class="ma-tdate">Nov 2022 — Jan 2024</span>
+      </div>
+      <div class="ma-trole">Pricing Specialist</div>
+      <div class="ma-tco">Kavak · Dubai, UAE</div>
+      <ul class="ma-tpoints">
+        <li>Rebuilt the pricing algorithm from scratch — covering UAE and Oman despite data scarcity</li>
+        <li>Built margin, repricing, and supply models driving measurable improvements in pricing accuracy</li>
+        <li>Created automation tools and dashboards that improved team productivity</li>
+      </ul>
+    </div>
+
+    <div class="ma-titem">
+      <div class="ma-tmeta">
+        <span class="ma-tdate">Mar 2019 — Aug 2021</span>
+      </div>
+      <div class="ma-trole">Business Operations Manager</div>
+      <div class="ma-tco">iMass · Abu Dhabi, UAE</div>
+      <ul class="ma-tpoints">
+        <li>Established PMO with live dashboards integrating financial, HR, and operations data</li>
+        <li>Developed performance tracking models for data-driven project prioritization</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<div class="ma-section" id="ma-proj">
+  <div class="ma-eyebrow">Projects</div>
+  <div class="ma-sh">Things I've<br><em>shipped.</em></div>
+  <div class="ma-proj-grid">
+    <div class="ma-proj-card">
+      <div class="ma-proj-n">01</div>
+      <div class="ma-proj-title">End-to-End Pricing Algorithm</div>
+      <p class="ma-proj-desc">Built from scratch for UAE and Oman — tackling real data scarcity challenges with advanced ML architectures. A direct contributor to company profitability.</p>
+      <div class="ma-proj-tags"><span class="ma-proj-tag">Python</span><span class="ma-proj-tag">ML</span><span class="ma-proj-tag">Production</span></div>
+    </div>
+    <div class="ma-proj-card">
+      <div class="ma-proj-n">02</div>
+      <div class="ma-proj-title">Real-Time Repricing Engine</div>
+      <p class="ma-proj-desc">ML-powered engine enabling live, automated pricing adjustments across business lines — giving the business the ability to respond to the market in real time.</p>
+      <div class="ma-proj-tags"><span class="ma-proj-tag">AWS</span><span class="ma-proj-tag">Real-Time ML</span><span class="ma-proj-tag">SQL</span></div>
+    </div>
+    <div class="ma-proj-card">
+      <div class="ma-proj-n">03</div>
+      <div class="ma-proj-title">Pricing Intelligence Dashboard</div>
+      <p class="ma-proj-desc">Comprehensive BI suite for KPI tracking and predictive performance monitoring — giving leadership real-time visibility into pricing health and market dynamics.</p>
+      <div class="ma-proj-tags"><span class="ma-proj-tag">Tableau</span><span class="ma-proj-tag">Redshift</span><span class="ma-proj-tag">BigQuery</span></div>
+    </div>
+    <div class="ma-proj-card">
+      <div class="ma-proj-n">04</div>
+      <div class="ma-proj-title">PMO Analytics Infrastructure</div>
+      <p class="ma-proj-desc">Built the analytics foundation for a newly established PMO — live dashboards integrating financial, HR, and operational data for executive decision-making.</p>
+      <div class="ma-proj-tags"><span class="ma-proj-tag">Python</span><span class="ma-proj-tag">Automation</span><span class="ma-proj-tag">Dashboards</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="ma-section" id="ma-contact">
+  <div class="ma-eyebrow">Contact</div>
+  <div class="ma-contact-grid">
+    <div>
+      <h2 class="ma-contact-h">Open to the<br><em>right opportunity.</em></h2>
+      <p class="ma-contact-p">Whether you're hiring, exploring a collaboration, or building something ambitious — I'd love to hear about it.</p>
+    </div>
+    <div class="ma-contact-links">
+      <a href="mailto:mohammed.hayan.adi@gmail.com" class="ma-contact-link">
+        <div class="ma-contact-icon">✉</div>
+        mohammed.hayan.adi@gmail.com
+      </a>
+      <a href="tel:+971563198522" class="ma-contact-link">
+        <div class="ma-contact-icon">✆</div>
+        +971 56 319 85 22
+      </a>
+      <a href="https://www.linkedin.com/in/mohammed-adi/" target="_blank" class="ma-contact-link">
+        <div class="ma-contact-icon">in</div>
+        linkedin.com/in/mohammed-adi
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer class="ma-footer">
+  <p>© 2026 Mohammed Adi · Dubai, UAE</p>
+  <div class="ma-avail"><div class="ma-dot"></div>Open to opportunities</div>
+</footer>
+
+</div>
+<script>
+  const obs = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting) x.target.classList.add('vis'); }), {threshold:0.1});
+  document.querySelectorAll('.ma-titem').forEach(el => obs.observe(el));
+</script>
